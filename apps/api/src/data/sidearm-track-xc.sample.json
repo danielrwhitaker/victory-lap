@@ -1,0 +1,28 @@
+{
+  "schoolName": "Example University",
+  "level": "college",
+  "division": "ncaa_d1",
+  "city": "Example City",
+  "state": "CA",
+  "conference": "Example Conference",
+  "website": "https://example.edu/athletics",
+  "sourceOrganization": "Example Athletics (official public roster)",
+  "catalogSource": "official_sidearm",
+  "catalogSourceId": "example-track-xc",
+  "crossCountryFocus": "Official roster import for cross country and distance-track discovery.",
+  "cultureNote": "Imported from the program's official athletics site. Current athletes can claim their roster profile.",
+  "rosterUrls": [
+    "https://example.edu/sports/cross-country/roster",
+    "https://example.edu/sports/track-and-field/roster/2026"
+  ],
+  "coachesUrl": "https://example.edu/sports/cross-country/coaches",
+  "admissionsUrl": "https://example.edu/admission/contact",
+  "includeTrackPositions": [
+    "distance",
+    "mid-distance",
+    "middle distance",
+    "steeple",
+    "cross country"
+  ],
+  "verificationStatus": "pending"
+}

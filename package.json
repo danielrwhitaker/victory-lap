@@ -1,0 +1,58 @@
+{
+  "name": "victory-lap",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace apps/api run dev",
+    "dev:mobile": "npm --workspace apps/mobile run dev",
+    "dev:mobile:go": "npm --workspace apps/mobile run dev:go",
+    "dev:mobile:client": "npm --workspace apps/mobile run dev:client",
+    "dev:mobile:preview": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\start-mobile-variant.ps1 -Variant preview -Port 8088",
+    "dev:mobile:showcase": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\start-mobile-variant.ps1 -Variant showcase -Port 8088",
+    "dev:mobile:sample": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\start-mobile-variant.ps1 -Variant sample -Port 8088",
+    "eas:login": "eas login",
+    "eas:whoami": "eas whoami",
+    "eas:build:android:development": "eas build --profile development --platform android",
+    "eas:build:ios:development": "eas build --profile development --platform ios",
+    "eas:build:android:showcase": "eas build --profile showcase --platform android",
+    "eas:build:ios:showcase": "eas build --profile showcase --platform ios",
+    "eas:build:ios:showcase-store": "eas build --profile showcase_store --platform ios",
+    "eas:submit:ios:showcase-store": "eas submit --profile showcase_store --platform ios",
+    "eas:build:android:sample": "eas build --profile sample --platform android",
+    "eas:build:ios:sample": "eas build --profile sample --platform ios",
+    "build": "npm run build --workspaces --if-present",
+    "test:api": "npm --workspace apps/api run test",
+    "test:live:assignments": "node .\\scripts\\validate-live-assignment-flow.mjs",
+    "check:release:coding": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\check-release-coding.ps1",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "npm --workspace apps/api run db:seed",
+    "db:build:ncaa-directory": "npm --workspace apps/api run db:build:ncaa-directory",
+    "db:enrich:ncaa-directory": "npm --workspace apps/api run db:enrich:ncaa-directory",
+    "db:build:program-enrichment-batches": "npm --workspace apps/api run db:build:program-enrichment-batches",
+    "db:build:program-enrichment-priority": "npm --workspace apps/api run db:build:program-enrichment-priority",
+    "db:import:programs": "npm --workspace apps/api run db:import:programs",
+    "db:apply:program-enrichment": "npm --workspace apps/api run db:apply:program-enrichment",
+    "db:import:public-program": "npm --workspace apps/api run db:import:public-program",
+    "db:import:public-program-registry": "npm --workspace apps/api run db:import:public-program-registry",
+    "db:import:public-results": "npm --workspace apps/api run db:import:public-results",
+    "db:merge:program-members": "npm --workspace apps/api run db:merge:program-members",
+    "storage:cleanup:uploads": "npm --workspace apps/api run storage:cleanup:uploads --"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "expo-updates": "~29.0.16"
+  },
+  "devDependencies": {
+    "eas-cli": "^18.5.0",
+    "prisma": "^6.6.0"
+  }
+}

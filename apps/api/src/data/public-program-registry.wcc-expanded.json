@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "label": "Pepperdine Track/XC",
+      "type": "preset",
+      "value": "pepperdine-track-xc"
+    },
+    {
+      "label": "Gonzaga Track/XC",
+      "type": "preset",
+      "value": "gonzaga-track-xc"
+    },
+    {
+      "label": "USF Track/XC",
+      "type": "preset",
+      "value": "usf-track-xc"
+    },
+    {
+      "label": "LMU Track/XC",
+      "type": "preset",
+      "value": "lmu-track-xc"
+    },
+    {
+      "label": "Saint Mary's Track/XC",
+      "type": "preset",
+      "value": "smc-track-xc"
+    },
+    {
+      "label": "Portland Track/XC",
+      "type": "preset",
+      "value": "portland-track-xc"
+    },
+    {
+      "label": "USD Track/XC",
+      "type": "preset",
+      "value": "usd-track-xc"
+    },
+    {
+      "label": "Pacific Track/XC",
+      "type": "preset",
+      "value": "pacific-track-xc"
+    },
+    {
+      "label": "Seattle Track/XC",
+      "type": "preset",
+      "value": "seattle-track-xc"
+    },
+    {
+      "label": "Santa Clara Track/XC",
+      "type": "preset",
+      "value": "santa-clara-track-xc"
+    }
+  ]
+}

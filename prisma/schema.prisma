@@ -1,0 +1,978 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ExperienceLevel {
+  beginner
+  intermediate
+  advanced
+}
+
+enum ActivityVisibility {
+  private
+  followers
+  public
+}
+
+enum ProviderName {
+  strava
+  garmin
+  coros
+}
+
+enum ClubVisibility {
+  public
+  private
+}
+
+enum EventSurface {
+  road
+  trail
+  track
+}
+
+enum EventAttendanceStatusValue {
+  confirmed
+  absent
+  excused
+}
+
+enum ClubRole {
+  owner
+  member
+}
+
+enum CoachDisciplineRole {
+  mid_distance
+  long_distance
+  cross_country
+  sprinter
+}
+
+enum SportType {
+  run
+  trail_run
+  walk
+}
+
+enum StressLevel {
+  low
+  moderate
+  high
+}
+
+enum InjuryStatus {
+  healthy
+  monitoring
+  rehab
+}
+
+enum AssignmentType {
+  easy_run
+  tempo
+  track_session
+  long_run
+  strength
+  race_prep
+  recovery
+}
+
+enum AssignmentStatus {
+  assigned
+  in_progress
+  submitted
+  reviewed
+}
+
+enum AssignmentKind {
+  training
+  upload
+}
+
+enum UploadKind {
+  video
+  image
+  document
+  gps
+  spreadsheet
+}
+
+enum UploadStatus {
+  uploaded
+  processing
+  reviewed
+}
+
+enum SocialVisibility {
+  team
+  public
+  coaches
+}
+
+enum RecruitingDivision {
+  ncaa_d1
+  ncaa_d2
+  ncaa_d3
+  naia
+  njcaa
+  pro
+}
+
+enum RecruitingCategory {
+  target
+  development
+  walk_on
+}
+
+enum VerificationStatus {
+  pending
+  verified
+  rejected
+}
+
+enum RecruitingLevel {
+  college
+  pro
+}
+
+enum ChatConversationType {
+  team
+  recruiting
+}
+
+enum ChatParticipantRole {
+  coach
+  athlete
+  recruit
+  partner
+}
+
+enum BrandDealOpportunityStatus {
+  open
+  paused
+  closed
+}
+
+enum BrandDealApplicationStatus {
+  submitted
+  in_review
+  offered
+  accepted
+  delivering
+  proof_submitted
+  completed
+  paid
+  declined
+  withdrawn
+}
+
+enum NilComplianceStatus {
+  pending
+  missing_disclosure
+  flagged
+  approved
+}
+
+enum NilPaymentStatus {
+  not_applicable
+  pending
+  scheduled
+  paid
+  disputed
+}
+
+enum ReportTargetType {
+  chat_message
+  social_post
+  brand_deal_application
+  program_review
+}
+
+enum ReportStatus {
+  open
+  reviewed
+  dismissed
+  actioned
+}
+
+enum AdminAuditAction {
+  admin_role_granted
+  admin_role_removed
+  coach_verification_reviewed
+  nil_partner_verification_reviewed
+  brand_deal_published
+  content_report_reviewed
+  program_member_reconciled
+}
+
+enum AdminAuditTargetType {
+  user
+  coach_verification
+  nil_partner_verification
+  brand_deal_opportunity
+  content_report
+  program_member
+}
+
+enum AdminAuditOutcome {
+  granted
+  removed
+  verified
+  rejected
+  published
+  reviewed
+  dismissed
+  actioned
+  merged
+}
+
+enum AdminAuditAccessMode {
+  account
+  key
+}
+
+model User {
+  id                   String             @id
+  email                String             @unique
+  displayName          String
+  homeCity             String
+  isAdmin              Boolean            @default(false)
+  shareOnlineStatus    Boolean            @default(false)
+  weeklyMileageTarget  Int
+  preferredPaceMin     Float
+  preferredPaceMax     Float
+  experienceLevel      ExperienceLevel
+  preferredDistancesKm Float[]
+  connectedAccounts    ConnectedAccount[]
+  pushDevices          PushDevice[]
+  brandDealApplications BrandDealApplication[]
+  activities           Activity[]
+  ownedClubs           Club[]             @relation("ClubOwner")
+  clubMemberships      ClubMembership[]
+  updatedCoachNotesMemberships ClubMembership[] @relation("CoachNotesUpdater")
+  eventRsvps           EventRsvp[]
+  markedEventAttendanceStatuses EventAttendanceStatus[] @relation("EventAttendanceStatusMarker")
+  eventAttendanceStatuses EventAttendanceStatus[] @relation("EventAttendanceStatusAthlete")
+  vitals               AthleteVitals?
+  assignmentSubmissions AssignmentSubmission[]
+  uploadedFiles        AssignmentUpload[]
+  socialPosts          SocialPost[]
+  recruitingBookmarks  RecruitingBookmark[]
+  programReviews       ProgramReview[]
+  claimedProgramMemberProfiles ProgramMemberProfile[] @relation("ClaimedProgramMember")
+  coachVerification    CoachVerification?
+  nilPartnerVerification NilPartnerVerification?
+  sourcedRecruitingPrograms CollegeProgram[] @relation("ProgramSourceCoach")
+  createdBrandDealOpportunities BrandDealOpportunity[] @relation("BrandDealOpportunityCreator")
+  verifiedPersonalBests PersonalBest[]    @relation("PersonalBestAthlete")
+  personalBestVerifications PersonalBest[] @relation("PersonalBestVerifier")
+  createdChatConversations ChatConversation[] @relation("ChatConversationCreator")
+  chatParticipants     ChatParticipant[]
+  chatMessages         ChatMessage[]
+  chatMessageAttachments ChatMessageAttachment[]
+  contentReports       ContentReport[]
+  adminAuditLogs       AdminAuditLog[]
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+}
+
+model PushDevice {
+  id            String   @id @default(cuid())
+  userId        String
+  expoPushToken String   @unique
+  platform      String
+  appMode       String
+  enabled       Boolean  @default(true)
+  lastSeenAt    DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId, enabled])
+}
+
+model ConnectedAccount {
+  id                    String       @id
+  userId                String
+  provider              ProviderName
+  providerAthleteId     String?
+  accessTokenEncrypted  String
+  refreshTokenEncrypted String?
+  expiresAt             DateTime?
+  syncStatus            String       @default("pending")
+  lastSyncedAt          DateTime?
+  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  @@index([userId, provider])
+}
+
+model Activity {
+  id                       String             @id @default(cuid())
+  userId                   String
+  provider                 ProviderName
+  providerActivityId       String
+  title                    String
+  startedAt                DateTime
+  distanceMeters           Float
+  movingTimeSeconds        Int
+  elapsedTimeSeconds       Int
+  elevationGainMeters      Float
+  averageHeartRate         Int?
+  averagePaceSecondsPerKm  Int
+  sportType                SportType
+  visibility               ActivityVisibility
+  sourcePayloadJson        Json
+  user                     User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignmentLinks          AssignmentSubmissionActivity[]
+  assignmentExclusions     AssignmentSubmissionActivityExclusion[]
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+
+  @@unique([provider, providerActivityId, userId])
+}
+
+model Club {
+  id                String         @id
+  ownerId           String
+  name              String
+  description       String
+  city              String
+  latitude          Float
+  longitude         Float
+  skillBand         ExperienceLevel
+  paceMin           Float
+  paceMax           Float
+  weeklyMileageMin  Int
+  weeklyMileageMax  Int
+  visibility        ClubVisibility
+  owner             User           @relation("ClubOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  memberships       ClubMembership[]
+  coachGroups       CoachGroup[]
+  coachInvites      CoachInvite[]
+  events            Event[]
+  assignments       CoachAssignment[]
+  socialPosts       SocialPost[]
+  chatConversations ChatConversation[]
+  recruitingProgram CollegeProgram? @relation("ProgramClub")
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+}
+
+model ClubMembership {
+  id        String   @id @default(cuid())
+  clubId     String
+  userId     String
+  role       ClubRole @default(member)
+  disciplineRole CoachDisciplineRole @default(mid_distance)
+  coachNotes String?
+  coachNotesUpdatedAt DateTime?
+  coachNotesUpdatedByUserId String?
+  joinedAt   DateTime @default(now())
+  club       Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coachNotesUpdatedByUser User? @relation("CoachNotesUpdater", fields: [coachNotesUpdatedByUserId], references: [id], onDelete: SetNull)
+  coachGroupMemberships CoachGroupMembership[]
+  assignmentTargets CoachAssignmentTargetMember[]
+
+  @@unique([clubId, userId])
+  @@index([userId])
+  @@index([coachNotesUpdatedByUserId])
+}
+
+model CoachGroup {
+  id              String                 @id @default(cuid())
+  clubId          String
+  name            String
+  parentGroupId   String?
+  createdByUserId String
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  club            Club                   @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  parentGroup     CoachGroup?            @relation("CoachGroupHierarchy", fields: [parentGroupId], references: [id], onDelete: SetNull)
+  childGroups     CoachGroup[]           @relation("CoachGroupHierarchy")
+  memberships     CoachGroupMembership[]
+  inviteTargets   CoachInviteGroup[]
+  assignmentTargets CoachAssignmentTargetGroup[]
+
+  @@unique([clubId, name, parentGroupId])
+  @@index([clubId])
+}
+
+model CoachGroupMembership {
+  id               String         @id @default(cuid())
+  groupId          String
+  clubMembershipId String
+  createdAt        DateTime       @default(now())
+  group            CoachGroup     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  clubMembership   ClubMembership @relation(fields: [clubMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, clubMembershipId])
+  @@index([clubMembershipId])
+}
+
+model CoachInvite {
+  id              String             @id @default(cuid())
+  clubId          String
+  createdByUserId String
+  athleteName     String
+  contact         String
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  club            Club               @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  groupTargets    CoachInviteGroup[]
+
+  @@index([clubId, createdAt])
+}
+
+model CoachInviteGroup {
+  id       String      @id @default(cuid())
+  inviteId String
+  groupId  String
+  invite   CoachInvite @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  group    CoachGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([inviteId, groupId])
+  @@index([groupId])
+}
+
+model Event {
+  id          String       @id
+  clubId      String
+  title       String
+  scheduledAt DateTime
+  distanceKm  Float
+  surface     EventSurface
+  capacity    Int
+  club        Club         @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  rsvps       EventRsvp[]
+  attendanceStatuses EventAttendanceStatus[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model EventRsvp {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  rsvpedAt  DateTime @default(now())
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([userId])
+}
+
+model EventAttendanceStatus {
+  id             String                     @id @default(cuid())
+  eventId        String
+  userId         String
+  status         EventAttendanceStatusValue
+  markedByUserId String?
+  markedAt       DateTime                   @default(now())
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+  event          Event                      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user           User                       @relation("EventAttendanceStatusAthlete", fields: [userId], references: [id], onDelete: Cascade)
+  markedByUser   User?                      @relation("EventAttendanceStatusMarker", fields: [markedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, userId])
+  @@index([userId])
+  @@index([markedByUserId])
+}
+
+model AthleteVitals {
+  id                String       @id @default(cuid())
+  userId            String       @unique
+  restingHeartRate  Int?
+  maxHeartRate      Int?
+  sleepHours        Float?
+  hydrationLiters   Float?
+  sorenessLevel     Int          @default(3)
+  stressLevel       StressLevel  @default(moderate)
+  injuryStatus      InjuryStatus @default(healthy)
+  capturedAt        DateTime     @default(now())
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model CoachAssignment {
+  id           String                 @id @default(cuid())
+  clubId        String
+  title        String
+  description  String
+  dueAt        DateTime
+  type         AssignmentType
+  kind         AssignmentKind         @default(upload)
+  externalUrl  String?
+  coachName    String
+  createdByUserId String?
+  assignAllMembers Boolean            @default(false)
+  club         Club                   @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  submissions  AssignmentSubmission[]
+  targetGroups CoachAssignmentTargetGroup[]
+  targetMembers CoachAssignmentTargetMember[]
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  @@index([clubId, dueAt])
+}
+
+model CoachAssignmentTargetGroup {
+  id           String          @id @default(cuid())
+  assignmentId String
+  groupId      String
+  assignment   CoachAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  group        CoachGroup      @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, groupId])
+  @@index([groupId])
+}
+
+model CoachAssignmentTargetMember {
+  id               String          @id @default(cuid())
+  assignmentId     String
+  clubMembershipId String
+  assignment       CoachAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  clubMembership   ClubMembership  @relation(fields: [clubMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, clubMembershipId])
+  @@index([clubMembershipId])
+}
+
+model AssignmentSubmission {
+  id            String             @id @default(cuid())
+  assignmentId  String
+  athleteId     String
+  notes         String?
+  coachReviewNote String?
+  status        AssignmentStatus   @default(assigned)
+  submittedAt   DateTime?
+  reviewedAt    DateTime?
+  assignment    CoachAssignment    @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  athlete       User               @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  linkedActivities AssignmentSubmissionActivity[]
+  excludedActivities AssignmentSubmissionActivityExclusion[]
+  uploads       AssignmentUpload[]
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@unique([assignmentId, athleteId])
+  @@index([athleteId, status])
+}
+
+model AssignmentSubmissionActivity {
+  id            String               @id @default(cuid())
+  submissionId  String
+  activityId    String
+  submission    AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  activity      Activity             @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  createdAt     DateTime             @default(now())
+
+  @@unique([submissionId, activityId])
+  @@index([activityId])
+}
+
+model AssignmentSubmissionActivityExclusion {
+  id            String               @id @default(cuid())
+  submissionId  String
+  activityId    String
+  submission    AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  activity      Activity             @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  createdAt     DateTime             @default(now())
+
+  @@unique([submissionId, activityId])
+  @@index([activityId])
+}
+
+model AssignmentUpload {
+  id            String           @id @default(cuid())
+  submissionId  String
+  athleteId     String
+  fileName      String
+  fileUrl       String
+  mimeType      String?
+  sizeBytes     Int?
+  kind          UploadKind
+  status        UploadStatus     @default(uploaded)
+  submission    AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  athlete       User             @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  uploadedAt    DateTime         @default(now())
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([athleteId, uploadedAt])
+}
+
+model SocialPost {
+  id                String           @id @default(cuid())
+  authorId          String
+  clubId             String?
+  content           String
+  highlightedResult String?
+  tags              String[]
+  visibility        SocialVisibility @default(team)
+  likeCount         Int              @default(0)
+  commentCount      Int              @default(0)
+  author            User             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  club              Club?            @relation(fields: [clubId], references: [id], onDelete: SetNull)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([clubId, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model CollegeProgram {
+  id               String               @id @default(cuid())
+  schoolName       String
+  level            RecruitingLevel      @default(college)
+  division         RecruitingDivision
+  city             String
+  state            String
+  conference       String
+  website          String?
+  coachContactName String?
+  coachContactEmail String?
+  coachStaffJson   Json?
+  admissionsContactEmail String?
+  admissionsContactUrl String?
+  crossCountryFocus String
+  cultureNote      String
+  rosterSize       Int
+  verificationStatus VerificationStatus @default(pending)
+  sourceCoachId    String?
+  sourceOrganization String?
+  catalogSource    String?
+  catalogSourceId  String?
+  clubId           String?              @unique
+  canonicalKey     String               @unique
+  searchDocument   String               @default("")
+  lastImportedAt   DateTime?
+  lastSourceUpdatedAt DateTime?
+  standards        RecruitingStandard[]
+  bookmarks        RecruitingBookmark[]
+  reviews          ProgramReview[]
+  members          ProgramMemberProfile[]
+  sourceCoach      User?                @relation("ProgramSourceCoach", fields: [sourceCoachId], references: [id], onDelete: SetNull)
+  club             Club?                @relation("ProgramClub", fields: [clubId], references: [id], onDelete: SetNull)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@index([level, division, state])
+  @@index([catalogSource, catalogSourceId])
+}
+
+model RecruitingStandard {
+  id         String              @id @default(cuid())
+  programId  String
+  eventName  String
+  mark       String
+  category   RecruitingCategory
+  program    CollegeProgram      @relation(fields: [programId], references: [id], onDelete: Cascade)
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  @@index([programId, eventName])
+}
+
+model RecruitingBookmark {
+  id         String         @id @default(cuid())
+  userId      String
+  programId   String
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  program    CollegeProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  createdAt  DateTime       @default(now())
+
+  @@unique([userId, programId])
+}
+
+model ProgramReview {
+  id           String         @id @default(cuid())
+  programId     String
+  authorUserId  String
+  rating        Int
+  body          String
+  anonymous     Boolean       @default(false)
+  program       CollegeProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  author        User          @relation(fields: [authorUserId], references: [id], onDelete: Cascade)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@unique([programId, authorUserId])
+  @@index([programId, createdAt])
+}
+
+model ProgramMemberProfile {
+  id              String         @id @default(cuid())
+  programId        String
+  displayName      String
+  nameAliases      String[]       @default([])
+  classYear        String?
+  hometown         String?
+  eventFocus       String
+  objectiveSummary String
+  isCurrentMember  Boolean       @default(true)
+  claimedByUserId  String?
+  favoriteMovie    String?
+  favoriteAthlete  String?
+  personalNote     String?
+  program          CollegeProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  claimedBy        User?         @relation("ClaimedProgramMember", fields: [claimedByUserId], references: [id], onDelete: SetNull)
+  marks            ProgramMemberMark[]
+  externalIdentities ProgramMemberExternalIdentity[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([programId, isCurrentMember])
+  @@index([claimedByUserId])
+}
+
+model ProgramMemberExternalIdentity {
+  id              String               @id @default(cuid())
+  memberProfileId String
+  sourceType      String
+  sourceId        String?
+  sourceUrl       String?
+  sourceLabel     String?
+  memberProfile   ProgramMemberProfile @relation(fields: [memberProfileId], references: [id], onDelete: Cascade)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@unique([sourceType, sourceId])
+  @@unique([sourceType, sourceUrl])
+  @@index([memberProfileId, sourceType])
+}
+
+model ProgramMemberMark {
+  id              String               @id @default(cuid())
+  memberProfileId String
+  eventName       String
+  mark            String
+  sourceType      String               @default("external_import")
+  sourceLabel     String?
+  sourceUrl       String?
+  importedAt      DateTime?
+  memberProfile   ProgramMemberProfile @relation(fields: [memberProfileId], references: [id], onDelete: Cascade)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@unique([memberProfileId, eventName, sourceType])
+  @@index([memberProfileId, eventName])
+  @@index([memberProfileId, sourceType])
+}
+
+model CoachVerification {
+  id               String             @id @default(cuid())
+  userId           String             @unique
+  organizationName String
+  level            RecruitingLevel
+  title            String
+  status           VerificationStatus @default(pending)
+  verifiedAt       DateTime?
+  notes            String?
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+model NilPartnerVerification {
+  id               String             @id @default(cuid())
+  userId           String             @unique
+  organizationName String
+  title            String
+  website          String?
+  status           VerificationStatus @default(pending)
+  verifiedAt       DateTime?
+  notes            String?
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+model PersonalBest {
+  id            String             @id @default(cuid())
+  userId        String
+  eventName     String
+  mark          String
+  season        String?
+  status        VerificationStatus @default(pending)
+  verifiedById  String?
+  sourceNote    String?
+  athlete       User               @relation("PersonalBestAthlete", fields: [userId], references: [id], onDelete: Cascade)
+  verifiedBy    User?              @relation("PersonalBestVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([userId, status])
+}
+
+model ChatConversation {
+  id            String               @id @default(cuid())
+  title         String
+  type          ChatConversationType
+  clubId        String?
+  nilApplicationId String?           @unique
+  createdById   String
+  club          Club?                @relation(fields: [clubId], references: [id], onDelete: SetNull)
+  nilApplication BrandDealApplication? @relation(fields: [nilApplicationId], references: [id], onDelete: SetNull)
+  createdBy     User                 @relation("ChatConversationCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  participants  ChatParticipant[]
+  messages      ChatMessage[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([clubId, updatedAt])
+}
+
+model ChatParticipant {
+  id             String              @id @default(cuid())
+  conversationId String
+  userId         String
+  role           ChatParticipantRole
+  lastReadAt     DateTime            @default(now())
+  conversation   ChatConversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt       DateTime            @default(now())
+
+  @@unique([conversationId, userId])
+  @@index([userId, joinedAt])
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User             @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  attachments    ChatMessageAttachment[]
+  createdAt      DateTime         @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([senderId, createdAt])
+}
+
+model ChatMessageAttachment {
+  id          String      @id @default(cuid())
+  messageId    String
+  uploaderId   String
+  fileName     String
+  fileUrl      String
+  mimeType     String?
+  sizeBytes    Int?
+  kind         UploadKind
+  message      ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  uploader     User        @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  uploadedAt   DateTime    @default(now())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([messageId, uploadedAt])
+  @@index([uploaderId, uploadedAt])
+}
+
+model BrandDealOpportunity {
+  id                   String                     @id @default(cuid())
+  createdById          String?
+  brandName            String
+  campaignTitle        String
+  summary              String
+  compensation         String
+  deliverables         String
+  locationType         String
+  sportFocus           String
+  acceptedRoles        String[]
+  applicationDeadline  DateTime
+  status               BrandDealOpportunityStatus @default(open)
+  complianceStatus     NilComplianceStatus        @default(pending)
+  complianceNotes      String?
+  disclosureRequired   Boolean                    @default(true)
+  termsVersion         String?
+  flagged              Boolean                    @default(false)
+  flagReason           String?
+  verifiedOrganization String?
+  createdBy            User?                      @relation("BrandDealOpportunityCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  applications         BrandDealApplication[]
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  @@index([createdById, status])
+  @@index([status, applicationDeadline])
+}
+
+model BrandDealApplication {
+  id                         String                      @id @default(cuid())
+  opportunityId              String
+  userId                     String
+  pitch                      String
+  status                     BrandDealApplicationStatus @default(submitted)
+  complianceStatus           NilComplianceStatus        @default(pending)
+  paymentStatus              NilPaymentStatus           @default(not_applicable)
+  offerTermsVersion          String?
+  athleteAcceptedTermsVersion String?
+  statusNotes                String?
+  deliverableProofNote       String?
+  deliverableProofUrl        String?
+  deliverableProofFileName   String?
+  deliverableProofMimeType   String?
+  deliverableProofSizeBytes  Int?
+  acceptedAt                 DateTime?
+  declinedAt                 DateTime?
+  completedAt                DateTime?
+  paidAt                     DateTime?
+  opportunity                BrandDealOpportunity       @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  user                       User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversation               ChatConversation?
+  createdAt                  DateTime                    @default(now())
+  updatedAt                  DateTime                    @updatedAt
+
+  @@unique([opportunityId, userId])
+  @@index([userId, status])
+}
+
+model ContentReport {
+  id            String         @id @default(cuid())
+  reporterUserId String
+  targetType    ReportTargetType
+  targetId      String
+  reason        String
+  details       String?
+  status        ReportStatus   @default(open)
+  reviewedNotes String?
+  reviewedAt    DateTime?
+  reporter      User           @relation(fields: [reporterUserId], references: [id], onDelete: Cascade)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@index([reporterUserId, createdAt])
+}
+
+model AdminAuditLog {
+  id         String               @id @default(cuid())
+  actorUserId String?
+  actorLabel String
+  accessMode AdminAuditAccessMode
+  action     AdminAuditAction
+  outcome    AdminAuditOutcome
+  targetType AdminAuditTargetType
+  targetId   String
+  targetLabel String
+  details    String?
+  actor      User?                @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  createdAt  DateTime             @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+  @@index([actorUserId, createdAt])
+}

@@ -1,0 +1,8 @@
+division,conference,schoolName,state,dataStatus,contactLevel,entryBandStatus,completenessScore,completenessTier,currentMemberCount,priorityScore,missingSignals
+"ncaa_d1","West Coast Conference","University of the Pacific","CA","identity_enriched","coach_and_admissions","missing","59","developing","27","40","missing_entry_bands;missing_reviews"
+"ncaa_d1","West Coast Conference","Santa Clara University","CA","official_results","coach_and_admissions","estimated","74","strong","50","20","missing_reviews"
+"ncaa_d1","West Coast Conference","Seattle University","WA","official_results","coach_and_admissions","estimated","74","strong","40","20","missing_reviews"
+"ncaa_d1","West Coast Conference","Loyola Marymount University","CA","official_results","coach_and_admissions","estimated","78","strong","15","18","missing_reviews"
+"ncaa_d1","West Coast Conference","Saint Mary's College of California","CA","official_results","coach_and_admissions","estimated","78","strong","71","18","missing_reviews"
+"ncaa_d1","West Coast Conference","University of Portland","OR","official_results","coach_and_admissions","estimated","78","strong","62","18","missing_reviews"
+"ncaa_d1","West Coast Conference","University of San Diego","CA","official_results","coach_and_admissions","estimated","78","strong","34","18","missing_reviews"

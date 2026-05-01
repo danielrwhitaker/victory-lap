@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "label": "Pepperdine Track/XC",
+      "type": "preset",
+      "value": "pepperdine-track-xc"
+    },
+    {
+      "label": "Gonzaga Track/XC",
+      "type": "preset",
+      "value": "gonzaga-track-xc"
+    },
+    {
+      "label": "USF Track/XC",
+      "type": "preset",
+      "value": "usf-track-xc"
+    }
+  ]
+}

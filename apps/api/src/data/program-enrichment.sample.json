@@ -1,0 +1,36 @@
+{
+  "programs": [
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-pepperdine-university",
+      "schoolName": "Pepperdine University",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "CA",
+      "website": "https://pepperdinewaves.com/",
+      "coachContactName": "Lauren Floris",
+      "coachContactEmail": "xctrack@pepperdine.edu",
+      "admissionsContactEmail": "admission@pepperdine.edu",
+      "crossCountryFocus": "Coastal training environment with strong middle-distance and distance development across track and cross country.",
+      "cultureNote": "Small private-school roster feel with direct coach access and a progression-first distance culture.",
+      "sourceOrganization": "Pepperdine Waves",
+      "standards": [
+        {
+          "eventName": "800m",
+          "mark": "2:10",
+          "category": "target"
+        },
+        {
+          "eventName": "1500m",
+          "mark": "4:12",
+          "category": "target"
+        },
+        {
+          "eventName": "5K",
+          "mark": "15:15",
+          "category": "development"
+        }
+      ]
+    }
+  ]
+}

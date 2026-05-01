@@ -1,0 +1,4 @@
+division,conference,schoolName,state,dataStatus,contactLevel,entryBandStatus,completenessScore,completenessTier,currentMemberCount,priorityScore,missingSignals
+"ncaa_d2","Northeast Conference","Le Moyne College","NY","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"
+"ncaa_d2","Northeast Conference","Mercyhurst University","PA","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"
+"ncaa_d2","Northeast Conference","University of New Haven","CT","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"

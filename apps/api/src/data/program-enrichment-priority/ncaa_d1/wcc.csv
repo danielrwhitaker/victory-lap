@@ -1,0 +1,4 @@
+division,conference,schoolName,state,dataStatus,contactLevel,entryBandStatus,completenessScore,completenessTier,currentMemberCount,priorityScore,missingSignals
+"ncaa_d1","WCC","University of San Francisco","CA","official_results","coach_and_admissions","estimated","64","developing","0","29","missing_current_roster;missing_reviews"
+"ncaa_d1","WCC","Pepperdine University","CA","official_results","coach_and_admissions","estimated","66","strong","0","28","missing_current_roster;missing_reviews"
+"ncaa_d1","WCC","Gonzaga University","WA","official_results","coach_and_admissions","estimated","78","strong","71","18","missing_reviews"

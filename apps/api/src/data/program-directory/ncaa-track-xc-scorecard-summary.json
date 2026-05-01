@@ -1,0 +1,8 @@
+{
+  "generatedAt": "2026-04-10T20:42:50.788Z",
+  "apiSource": "https://api.data.gov/ed/collegescorecard/v1/schools",
+  "apiKeyMode": "public_site_key",
+  "matchedCount": 906,
+  "unmatchedCount": 159,
+  "totalPrograms": 1065
+}

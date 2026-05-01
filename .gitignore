@@ -1,0 +1,15 @@
+.env
+.expo/
+.expo-home/
+.eas-home/
+.codex-artifacts/
+.codex-runtime/
+apps/mobile/dist/
+apps/api/dist/
+packages/domain/dist/
+packages/providers/dist/
+node_modules/
+prisma/dev.db
+*.log
+.tmp-*.log
+tmp/

@@ -1,0 +1,42 @@
+{
+  "name": "@victorylap/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && npm run start",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/apps/api/src/index.js",
+    "test": "node --test dist/apps/api/src/lib/program-catalog.test.js dist/apps/api/src/lib/recruiting-program-completeness.test.js dist/apps/api/src/lib/strava-callback.test.js dist/apps/api/src/services/club-service.test.js dist/apps/api/src/services/coach-workspace-service.test.js dist/apps/api/src/services/event-rsvp-service.test.js dist/apps/api/src/services/athlete-hub-service.test.js dist/apps/api/src/services/moderation-service.test.js dist/apps/api/src/services/program-results-import-service.test.js dist/apps/api/src/services/rate-limit-service.test.js dist/apps/api/src/services/strava-service.test.js dist/apps/api/src/services/storage-service.test.js dist/apps/api/src/services/storage-maintenance-service.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "db:seed": "node dist/apps/api/src/scripts/seed.js",
+    "db:build:ncaa-directory": "node dist/apps/api/src/scripts/build-ncaa-division-directory.js",
+    "db:enrich:ncaa-directory": "node dist/apps/api/src/scripts/enrich-ncaa-directory-from-scorecard.js",
+    "db:build:program-enrichment-batches": "node ./dist/apps/api/src/scripts/build-program-enrichment-batches.js",
+    "db:build:program-enrichment-priority": "node ./dist/apps/api/src/scripts/build-program-enrichment-priority-report.js",
+    "db:import:programs": "node dist/apps/api/src/scripts/import-program-catalog.js",
+    "db:apply:program-enrichment": "node ./dist/apps/api/src/scripts/apply-program-enrichment.js",
+    "db:import:public-program": "node dist/apps/api/src/scripts/import-public-program.js",
+    "db:import:public-program-registry": "node dist/apps/api/src/scripts/import-public-program-registry.js",
+    "db:import:public-results": "node dist/apps/api/src/scripts/import-public-results.js",
+    "db:merge:program-members": "node dist/apps/api/src/scripts/merge-program-members.js",
+    "storage:cleanup:uploads": "node dist/apps/api/src/scripts/cleanup-storage-uploads.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@prisma/client": "^6.6.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "@victorylap/domain": "0.1.0",
+    "@victorylap/providers": "0.1.0",
+    "cheerio": "^1.2.0",
+    "dotenv": "^16.6.1",
+    "fastify": "^5.6.1",
+    "ws": "^8.18.3",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "exceljs": "^4.4.0",
+    "typescript": "^5.9.2"
+  }
+}

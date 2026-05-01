@@ -1,0 +1,79 @@
+{
+  "programs": [
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-georgia-institute-of-technology",
+      "schoolName": "Georgia Institute of Technology",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "GA",
+      "website": "https://ramblinwreck.com/sports/cross-country/",
+      "coachContactName": "Alan Drosky",
+      "coachContactEmail": "adrosky@athletics.gatech.edu",
+      "admissionsContactEmail": "admission@gatech.edu",
+      "crossCountryFocus": "ACC distance and cross country pathway with direct access to official athletics and admissions contacts.",
+      "cultureNote": "First-pass official enrichment from Georgia Tech athletics and undergraduate admission sources while roster and results coverage are still being expanded.",
+      "sourceOrganization": "Georgia Tech Athletics / Georgia Tech Undergraduate Admission"
+    },
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-north-carolina-state-university",
+      "schoolName": "North Carolina State University",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "NC",
+      "website": "https://gopack.com/sports/cross-country",
+      "coachContactName": "Laurie Henes",
+      "coachContactEmail": "lahenes@ncsu.edu",
+      "admissionsContactEmail": "undergrad-admissions@ncsu.edu",
+      "crossCountryFocus": "National-level ACC cross country and distance environment with direct official coach and admissions contacts.",
+      "cultureNote": "First-pass official enrichment from NC State athletics and undergraduate admissions while roster and results coverage are still being expanded.",
+      "sourceOrganization": "NC State Athletics / NC State Undergraduate Admissions"
+    },
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-university-of-miami-florida",
+      "schoolName": "University of Miami (Florida)",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "FL",
+      "website": "https://miamihurricanes.com/sports/cross-country/",
+      "coachContactName": "Damon Griffiths",
+      "coachContactEmail": "dgriffiths@miami.edu",
+      "admissionsContactEmail": "admission@miami.edu",
+      "crossCountryFocus": "ACC middle-distance, distance, and cross country program with official recruiting and admissions contact points.",
+      "cultureNote": "First-pass official enrichment from Miami athletics and undergraduate admission sources while roster and results coverage are still being expanded.",
+      "sourceOrganization": "University of Miami Athletics / University of Miami Office of Undergraduate Admission"
+    },
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-university-of-pittsburgh",
+      "schoolName": "University of Pittsburgh",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "PA",
+      "website": "https://pittsburghpanthers.com/sports/cross-country",
+      "coachContactName": "Griff Graves",
+      "coachContactEmail": "ggraves@athletics.pitt.edu",
+      "admissionsContactEmail": "pitt.admissions@pitt.edu",
+      "crossCountryFocus": "ACC cross country and distance program with official athletics and undergraduate admissions contact points.",
+      "cultureNote": "First-pass official enrichment from Pitt athletics and admissions sources while roster and results coverage are still being expanded.",
+      "sourceOrganization": "Pitt Panthers Athletics / University of Pittsburgh Admissions"
+    },
+    {
+      "catalogSource": "ncaa_sponsorship_directory",
+      "catalogSourceId": "ncaa-ncaa_d1-university-of-virginia",
+      "schoolName": "University of Virginia",
+      "level": "college",
+      "division": "ncaa_d1",
+      "state": "VA",
+      "website": "https://virginiasports.com/sports/cross-country/",
+      "coachContactName": "Vin Lananna",
+      "coachContactEmail": "coachvin@virginia.edu",
+      "admissionsContactEmail": "undergradadmission@virginia.edu",
+      "crossCountryFocus": "ACC cross country and track distance pathway with direct official athletics and admission contacts.",
+      "cultureNote": "First-pass official enrichment from Virginia athletics and undergraduate admission sources while roster and results coverage are still being expanded.",
+      "sourceOrganization": "Virginia Cavaliers Athletics / UVA Office of Undergraduate Admission"
+    }
+  ]
+}

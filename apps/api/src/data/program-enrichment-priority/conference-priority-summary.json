@@ -1,0 +1,839 @@
+{
+  "generatedAt": "2026-04-11T01:51:26.611Z",
+  "totalPrograms": 1065,
+  "totalBatches": 104,
+  "conferences": [
+    {
+      "division": "ncaa_d3",
+      "conference": "City University of New York Athletic Conference",
+      "schoolCount": 8,
+      "averageCompletenessScore": 21,
+      "averagePriorityScore": 81,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/city-university-of-new-york-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "State University of New York Athletic Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 24,
+      "averagePriorityScore": 77.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/state-university-of-new-york-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Skyline Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 25.2,
+      "averagePriorityScore": 76.4,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/skyline-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Mid-American Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 26.4,
+      "averagePriorityScore": 75.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/mid-american-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Pennsylvania State Athletic Conference",
+      "schoolCount": 17,
+      "averageCompletenessScore": 26.9,
+      "averagePriorityScore": 74.5,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/pennsylvania-state-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "North Atlantic Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 27,
+      "averagePriorityScore": 74.4,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/north-atlantic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "United East Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 27.2,
+      "averagePriorityScore": 74.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/united-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Allegheny Mountain Collegiate Conference",
+      "schoolCount": 8,
+      "averageCompletenessScore": 27.3,
+      "averagePriorityScore": 74.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/allegheny-mountain-collegiate-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Atlantic East Conference",
+      "schoolCount": 8,
+      "averageCompletenessScore": 27.3,
+      "averagePriorityScore": 74.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/atlantic-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "College Conference of Illinois & Wisconsin",
+      "schoolCount": 9,
+      "averageCompletenessScore": 27.7,
+      "averagePriorityScore": 73.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/college-conference-of-illinois-and-wisconsin.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "New Jersey Athletic Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 27.7,
+      "averagePriorityScore": 73.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/new-jersey-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Atlantic Coast Conference",
+      "schoolCount": 18,
+      "averageCompletenessScore": 28.2,
+      "averagePriorityScore": 73.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/atlantic-coast-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big Ten Conference",
+      "schoolCount": 18,
+      "averageCompletenessScore": 28.2,
+      "averagePriorityScore": 73.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-ten-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Northern Athletics Collegiate Conference",
+      "schoolCount": 14,
+      "averageCompletenessScore": 28.1,
+      "averagePriorityScore": 73.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/northern-athletics-collegiate-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Empire 8",
+      "schoolCount": 11,
+      "averageCompletenessScore": 28.3,
+      "averagePriorityScore": 73,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/empire-8.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Great Northeast Athletic Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 28.3,
+      "averagePriorityScore": 73,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/great-northeast-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Mountain West Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/mountain-west-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "The Summit League",
+      "schoolCount": 8,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/the-summit-league.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "East Coast Conference",
+      "schoolCount": 8,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/east-coast-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Northern Sun Intercollegiate Conference",
+      "schoolCount": 16,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/northern-sun-intercollegiate-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Pacific West Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/pacific-west-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Southern Athletic Association",
+      "schoolCount": 8,
+      "averageCompletenessScore": 28.5,
+      "averagePriorityScore": 72.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/southern-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Minnesota Intercollegiate Athletic Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 28.7,
+      "averagePriorityScore": 72.5,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/minnesota-intercollegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Southern California Intercollegiate Athletic Conf.",
+      "schoolCount": 9,
+      "averageCompletenessScore": 28.8,
+      "averagePriorityScore": 72.4,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/southern-california-intercollegiate-athletic-conf.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Patriot League",
+      "schoolCount": 10,
+      "averageCompletenessScore": 29,
+      "averagePriorityScore": 72.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/patriot-league.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big 12 Conference",
+      "schoolCount": 16,
+      "averageCompletenessScore": 29.1,
+      "averagePriorityScore": 72.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-12-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Southeastern Conference",
+      "schoolCount": 16,
+      "averageCompletenessScore": 29.1,
+      "averagePriorityScore": 72.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/southeastern-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big West Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 29.2,
+      "averagePriorityScore": 72,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-west-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "New England Small College Athletic Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 29.2,
+      "averagePriorityScore": 72,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/new-england-small-college-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Southern Collegiate Athletic Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 29.2,
+      "averagePriorityScore": 72,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/southern-collegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Conference USA",
+      "schoolCount": 12,
+      "averageCompletenessScore": 29.3,
+      "averagePriorityScore": 71.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/conference-usa.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Southwestern Athletic Conf.",
+      "schoolCount": 12,
+      "averageCompletenessScore": 29.3,
+      "averagePriorityScore": 71.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/southwestern-athletic-conf.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "New England Women's and Men's Athletic Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 29.3,
+      "averagePriorityScore": 71.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/new-england-women-s-and-men-s-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Presidents' Athletic Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 29.3,
+      "averagePriorityScore": 71.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/presidents-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Lone Star Conference",
+      "schoolCount": 14,
+      "averageCompletenessScore": 29.6,
+      "averagePriorityScore": 71.6,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/lone-star-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Upper Midwest Athletic Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 29.6,
+      "averagePriorityScore": 71.6,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/upper-midwest-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Rocky Mountain Athletic Conference",
+      "schoolCount": 15,
+      "averageCompletenessScore": 29.7,
+      "averagePriorityScore": 71.5,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/rocky-mountain-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Southern Intercol. Ath. Conf.",
+      "schoolCount": 15,
+      "averageCompletenessScore": 29.7,
+      "averagePriorityScore": 71.5,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/southern-intercol-ath-conf.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "The Ivy League",
+      "schoolCount": 8,
+      "averageCompletenessScore": 29.8,
+      "averagePriorityScore": 71.4,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/the-ivy-league.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Collegiate Conference of the South",
+      "schoolCount": 8,
+      "averageCompletenessScore": 29.8,
+      "averagePriorityScore": 71.4,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/collegiate-conference-of-the-south.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "America East Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/america-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "American Rivers Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/american-rivers-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Liberty League",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/liberty-league.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Little East Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/little-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Michigan Intercollegiate Athletic Association",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/michigan-intercollegiate-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Midwest Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/midwest-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Northwest Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/northwest-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Ohio Athletic Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/ohio-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "St. Louis Intercollegiate Athletic Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 29.9,
+      "averagePriorityScore": 71.2,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/st-louis-intercollegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big Sky Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-sky-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Southern Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/southern-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Great Northwest Athletic Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/great-northwest-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Sunshine State Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/sunshine-state-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Heartland Collegiate Athletic Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/heartland-collegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Landmark Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/landmark-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "USA South Athletic Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 30,
+      "averagePriorityScore": 71.1,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/usa-south-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Horizon League",
+      "schoolCount": 11,
+      "averageCompletenessScore": 30.1,
+      "averagePriorityScore": 71,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/horizon-league.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Central Atlantic Collegiate Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 30.1,
+      "averagePriorityScore": 71,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/central-atlantic-collegiate-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Great Lakes Intercollegiate Athletic Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 30.1,
+      "averagePriorityScore": 71,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/great-lakes-intercollegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Mountain East Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 30.1,
+      "averagePriorityScore": 71,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/mountain-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Coastal Athletic Association",
+      "schoolCount": 12,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.9,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/coastal-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Southland Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.9,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/southland-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Central Intercollegiate Athletic Association",
+      "schoolCount": 12,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.9,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/central-intercollegiate-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Great American Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.9,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/great-american-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "South Atlantic Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.9,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/south-atlantic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "American Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/american-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Atlantic 10 Conference",
+      "schoolCount": 14,
+      "averageCompletenessScore": 30.3,
+      "averagePriorityScore": 70.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/atlantic-10-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Old Dominion Athletic Conf.",
+      "schoolCount": 13,
+      "averageCompletenessScore": 30.2,
+      "averagePriorityScore": 70.8,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/old-dominion-athletic-conf.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Conference Carolinas",
+      "schoolCount": 15,
+      "averageCompletenessScore": 30.3,
+      "averagePriorityScore": 70.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/conference-carolinas.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Great Lakes Valley Conference",
+      "schoolCount": 15,
+      "averageCompletenessScore": 30.3,
+      "averagePriorityScore": 70.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/great-lakes-valley-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Middle Atlantic Conferences",
+      "schoolCount": 16,
+      "averageCompletenessScore": 30.4,
+      "averagePriorityScore": 70.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/middle-atlantic-conferences.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Atlantic Sun Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/atlantic-sun-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big East Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-east-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Big South Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/big-south-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Metro Atlantic Athletic Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/metro-atlantic-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Mid-Eastern Athletic Conf.",
+      "schoolCount": 8,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/mid-eastern-athletic-conf.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Missouri Valley Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/missouri-valley-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Northeast Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/northeast-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Ohio Valley Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/ohio-valley-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Pac-12 Conference",
+      "schoolCount": 2,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/pac-12-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Sun Belt Conference",
+      "schoolCount": 13,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/sun-belt-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "Western Athletic Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/western-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Atlantic Sun Conference",
+      "schoolCount": 1,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/atlantic-sun-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "California Collegiate Athletic Association",
+      "schoolCount": 12,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/california-collegiate-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Great Midwest Athletic Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/great-midwest-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Gulf South Conference",
+      "schoolCount": 12,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/gulf-south-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Independent",
+      "schoolCount": 4,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/independent.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Mid-America Intercollegiate Athletics Association",
+      "schoolCount": 13,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/mid-america-intercollegiate-athletics-association.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Northeast Conference",
+      "schoolCount": 3,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/northeast-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Northeast-10 Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/northeast-10-conference.csv"
+    },
+    {
+      "division": "ncaa_d2",
+      "conference": "Peach Belt Conference",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d2/peach-belt-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "American Southwest Conference",
+      "schoolCount": 3,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/american-southwest-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Centennial Conference",
+      "schoolCount": 10,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/centennial-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Coast-To-Coast Athletic Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/coast-to-coast-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Conference Carolinas",
+      "schoolCount": 1,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/conference-carolinas.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Conference of New England",
+      "schoolCount": 11,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/conference-of-new-england.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Independent",
+      "schoolCount": 2,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/independent.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Lone Star Conference",
+      "schoolCount": 2,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/lone-star-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Massachusetts State Collegiate Athletic Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/massachusetts-state-collegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "North Coast Athletic Conference",
+      "schoolCount": 9,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/north-coast-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "University Athletic Association",
+      "schoolCount": 8,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/university-athletic-association.csv"
+    },
+    {
+      "division": "ncaa_d3",
+      "conference": "Wisconsin Intercollegiate Athletic Conference",
+      "schoolCount": 8,
+      "averageCompletenessScore": 31,
+      "averagePriorityScore": 70,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d3/wisconsin-intercollegiate-athletic-conference.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "WCC",
+      "schoolCount": 3,
+      "averageCompletenessScore": 69.3,
+      "averagePriorityScore": 25,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/wcc.csv"
+    },
+    {
+      "division": "ncaa_d1",
+      "conference": "West Coast Conference",
+      "schoolCount": 7,
+      "averageCompletenessScore": 74.1,
+      "averagePriorityScore": 21.7,
+      "file": "apps/api/src/data/program-enrichment-priority/ncaa_d1/west-coast-conference.csv"
+    }
+  ]
+}

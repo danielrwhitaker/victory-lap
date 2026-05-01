@@ -1,0 +1,33 @@
+FROM node:20-bookworm-slim AS build
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/mobile/package.json apps/mobile/package.json
+COPY packages/domain/package.json packages/domain/package.json
+COPY packages/providers/package.json packages/providers/package.json
+
+RUN npm ci
+
+COPY . .
+
+RUN npm run db:generate
+RUN npm run build
+
+FROM node:20-bookworm-slim AS runtime
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=build /app/package.json /app/package-lock.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/apps/api/package.json ./apps/api/package.json
+COPY --from=build /app/packages/domain/package.json ./packages/domain/package.json
+COPY --from=build /app/packages/providers/package.json ./packages/providers/package.json
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/prisma ./prisma
+
+EXPOSE 4000
+
+CMD ["npm", "--workspace", "apps/api", "run", "start"]

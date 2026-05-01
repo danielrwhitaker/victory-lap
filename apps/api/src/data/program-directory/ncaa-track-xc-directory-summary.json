@@ -1,0 +1,10 @@
+{
+  "sourceUrl": "https://ncaaorg.s3.amazonaws.com/research/sportpart/RES_ProjectedSportsSponsorshipbySchool.xlsx",
+  "generatedAt": "2026-04-10T20:18:27.167Z",
+  "counts": {
+    "ncaa_d1": 358,
+    "ncaa_d2": 294,
+    "ncaa_d3": 413,
+    "total": 1065
+  }
+}

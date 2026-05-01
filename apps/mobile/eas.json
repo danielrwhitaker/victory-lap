@@ -1,0 +1,60 @@
+{
+  "cli": {
+    "version": ">= 18.5.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "env": {
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_APP_VARIANT": "development"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "env": {
+        "APP_VARIANT": "preview",
+        "EXPO_PUBLIC_APP_VARIANT": "preview"
+      }
+    },
+    "showcase": {
+      "distribution": "internal",
+      "channel": "showcase",
+      "env": {
+        "APP_VARIANT": "showcase",
+        "EXPO_PUBLIC_APP_VARIANT": "showcase"
+      }
+    },
+    "showcase_store": {
+      "channel": "showcase",
+      "env": {
+        "APP_VARIANT": "showcase",
+        "EXPO_PUBLIC_APP_VARIANT": "showcase"
+      }
+    },
+    "sample": {
+      "distribution": "internal",
+      "channel": "sample",
+      "env": {
+        "APP_VARIANT": "sample",
+        "EXPO_PUBLIC_APP_VARIANT": "sample"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "channel": "production",
+      "env": {
+        "APP_VARIANT": "production",
+        "EXPO_PUBLIC_APP_VARIANT": "production"
+      }
+    }
+  },
+  "submit": {
+    "production": {},
+    "showcase_store": {}
+  }
+}

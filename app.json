@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "42a03143-45f0-41b2-8d69-96b859155536"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.dan1204.victorylap",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/42a03143-45f0-41b2-8d69-96b859155536"
+    },
+    "android": {}
+  }
+}

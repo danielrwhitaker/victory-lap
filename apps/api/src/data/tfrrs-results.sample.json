@@ -1,0 +1,13 @@
+{
+  "schoolName": "Pepperdine University",
+  "level": "college",
+  "division": "ncaa_d1",
+  "state": "CA",
+  "catalogSource": "official_sidearm",
+  "catalogSourceId": "pepperdine-track-xc",
+  "sourceLabel": "TFRRS official public results",
+  "teamUrls": [
+    "https://www.tfrrs.org/teams/tf/CA_college_m_Pepperdine.html",
+    "https://www.tfrrs.org/teams/xc/CA_college_m_Pepperdine.html"
+  ]
+}

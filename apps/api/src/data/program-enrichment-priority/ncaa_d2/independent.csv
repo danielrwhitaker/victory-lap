@@ -1,0 +1,5 @@
+division,conference,schoolName,state,dataStatus,contactLevel,entryBandStatus,completenessScore,completenessTier,currentMemberCount,priorityScore,missingSignals
+"ncaa_d2","Independent","Saint Augustine's University","NC","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"
+"ncaa_d2","Independent","University of Puerto Rico, Bayamon","PR","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"
+"ncaa_d2","Independent","University of Puerto Rico, Mayaguez","PR","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"
+"ncaa_d2","Independent","University of Puerto Rico, Rio Piedras","PR","identity_enriched","website_only","missing","31","minimal","0","70","missing_entry_bands;missing_direct_contacts;missing_admissions_contact;missing_current_roster;missing_reviews"

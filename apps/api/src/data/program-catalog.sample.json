@@ -1,0 +1,59 @@
+{
+  "programs": [
+    {
+      "id": "program-sample-pepperdine-distance",
+      "schoolName": "Pepperdine University",
+      "level": "college",
+      "division": "ncaa_d1",
+      "city": "Malibu",
+      "state": "CA",
+      "conference": "WCC",
+      "website": "https://pepperdinewaves.com",
+      "coachContactName": "Program Staff",
+      "coachContactEmail": "athletics@pepperdine.edu",
+      "admissionsContactEmail": "admission-seaver@pepperdine.edu",
+      "crossCountryFocus": "Distance-oriented roster with cross country and track pathways.",
+      "cultureNote": "Public sample import record for catalog testing.",
+      "rosterSize": 24,
+      "verificationStatus": "pending",
+      "sourceOrganization": "Public roster import",
+      "standards": [
+        {
+          "id": "program-sample-pepperdine-standard-1500",
+          "eventName": "1500m",
+          "mark": "3:52",
+          "category": "target"
+        },
+        {
+          "id": "program-sample-pepperdine-standard-5k",
+          "eventName": "5K",
+          "mark": "14:30",
+          "category": "development"
+        }
+      ],
+      "members": [
+        {
+          "id": "program-sample-pepperdine-member-1",
+          "displayName": "Sample Distance Runner",
+          "classYear": "Fr",
+          "hometown": "Malibu, CA",
+          "eventFocus": "Distance",
+          "objectiveSummary": "Public roster sample used for import testing.",
+          "isCurrentMember": true,
+          "marks": [
+            {
+              "id": "program-sample-pepperdine-member-1-1500",
+              "eventName": "1500m",
+              "mark": "3:49.80"
+            },
+            {
+              "id": "program-sample-pepperdine-member-1-5k",
+              "eventName": "5K",
+              "mark": "14:11"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
