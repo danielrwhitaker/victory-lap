@@ -1,4 +1,4 @@
-# Victory Lap
+# Victory Lap // INCOMPLETE- 05/2026 Graduation marked the end of this project
 
 Monorepo for a cross-platform track and cross country platform focused on athlete progression from high school to college and college to pro.
 
